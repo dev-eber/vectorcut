@@ -1,0 +1,110 @@
+{
+  "name": "vectorcut",
+  "version": "1.0.0",
+  "private": false,
+  "description": "VectorCut — подготовка и отправка заданий на режущий плоттер из VectorCraft",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "set VECTORCUT_ENV=dev&& electron .",
+    "start:prod": "set VECTORCUT_ENV=production&& electron .",
+    "app": "vite build && electron .",
+    "dist": "vite build && electron-builder --win nsis",
+    "dist:dir": "vite build && electron-builder --win dir",
+    "release": "vite build && electron-builder --win nsis --publish always",
+    "agent:build": "cargo build --release --manifest-path agent/Cargo.toml"
+  },
+  "dependencies": {
+    "@radix-ui/react-select": "^2.4.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^0.454.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reicon-react": "^1.2.7",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  },
+  "author": {
+    "name": "dev-eber",
+    "email": "deveber.dev@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-eber/vectorcut.git"
+  },
+  "homepage": "https://github.com/dev-eber/vectorcut",
+  "bugs": {
+    "url": "https://github.com/dev-eber/vectorcut/issues"
+  },
+  "keywords": [
+    "vectorcut",
+    "graphtec",
+    "plotter",
+    "vinyl",
+    "cutter",
+    "vectorcraft",
+    "electron"
+  ],
+  "build": {
+    "appId": "ru.vectorcut.app",
+    "productName": "VectorCut",
+    "copyright": "Copyright © 2026 VectorCut contributors",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/tray.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VectorCut",
+      "artifactName": "VectorCut-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dev-eber",
+        "repo": "vectorcut"
+      }
+    ],
+    "generateUpdatesFilesForAllChannels": true
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild",
+      "electron-winstaller"
+    ]
+  }
+}

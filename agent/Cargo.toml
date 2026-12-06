@@ -1,0 +1,20 @@
+[package]
+name = "vectorcut-agent"
+version = "0.1.0"
+edition = "2021"
+description = "Фоновый USB-агент VectorCut для плоттера Graphtec CE6000"
+
+[[bin]]
+name = "VectorCutAgent"
+path = "src/main.rs"
+
+[dependencies]
+# Единственная внешняя зависимость: разбор/запись JSON.
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

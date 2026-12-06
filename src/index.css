@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 4.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Нативные спиннеры у number-полей не нужны: шаг задают аддоны «−/+». */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -35% -20% auto -20%;
+    height: 70%;
+    background: radial-gradient(60% 60% at 50% 0%, hsl(217 91% 60% / 0.16), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* ---------- segmented control (shadcn-style toggle group) ---------- */
+  .seg {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 4px;
+    border-radius: calc(var(--radius) - 2px);
+    background: hsl(240 3.7% 15.9% / 0.35);
+    border: 1px solid hsl(var(--border));
+    isolation: isolate;
+  }
+
+  .seg-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / var(--count));
+    border-radius: calc(var(--radius) - 5px);
+    background: linear-gradient(180deg, #232329, #18181c);
+    border: 1px solid hsl(240 3.7% 25%);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transform: translateX(calc(var(--index) * 100%));
+    transition: transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1),
+      background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .seg[data-tone="performance"] .seg-thumb {
+    background: linear-gradient(180deg, #1d2a44, #16233a);
+    border-color: hsl(217 91% 60% / 0.45);
+    box-shadow: 0 2px 16px hsl(217 91% 60% / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  }
+
+  .seg[data-tone="hunter"] .seg-thumb {
+    background: linear-gradient(180deg, #3a2114, #2a180e);
+    border-color: hsl(24 95% 53% / 0.5);
+    box-shadow: 0 2px 18px hsl(24 95% 53% / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  }
+
+  .seg-item {
+    position: relative;
+    z-index: 1;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    border-radius: calc(var(--radius) - 5px);
+    transition: color 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .seg-item:hover {
+    color: #d4d4d8;
+  }
+
+  .seg-item[data-active="true"] {
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+
+  .seg[data-tone="performance"] .seg-item[data-active="true"] {
+    color: #93c5fd;
+  }
+
+  .seg[data-tone="hunter"] .seg-item[data-active="true"] {
+    color: #fdba74;
+  }
+
+  .seg-item:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Прокрутка без полосы прокрутки (правая панель). */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
