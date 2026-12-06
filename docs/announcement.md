@@ -12,7 +12,26 @@
 
 ---
 
-## Discord ArtCraft (короткий пост)
+## Discord ArtCraft (short post, English)
+
+**VectorCut — plotter cutting straight from VectorCraft**
+
+I built a plugin for VectorCraft plus a companion app that sends cutting jobs to a plotter over USB.
+
+- **Cut…** in the Object menu passes the document to the app — it lays the job out and previews it
+- **Registration marks…** in a separate window: mark type, size, margin, colour, print mask, “selection only”
+- tool presets (CB09U/CB15U, 30/45/60° blades), speed, force, overcut, passes
+- dry run without the blade down, and a bounds trace to check placement first
+- head jog from the keyboard, limits read from the plotter
+- five UI languages, built-in updates
+
+Supported today: **Graphtec CE6000-60** over HP-GL. More Graphtec models and other vendors (Summa, GCC, Roland, Mimaki, Silhouette…) are planned — the layout and preview core is device-agnostic, machines plug in as protocol adapters.
+
+MIT, source and installer: <https://github.com/dev-eber/vectorcut>
+
+Is there an official plugin index where third-party modules are listed? Happy to open a PR with the manifest.
+
+## Discord ArtCraft (пост на русском)
 
 **VectorCut — резка на Graphtec прямо из VectorCraft**
 
