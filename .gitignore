@@ -1,34 +1,21 @@
 # Зависимости
 node_modules/
 
-# Сборка фронтенда и установщика
+# Сборка интерфейса и установщика
 dist/
 release/
 
-# Рабочие файлы агента и отладки
+# Временные файлы и журналы
+tmp/
 work/
 *.log
 
-# Окружение и личные настройки
+# Окружение и локальные настройки
 .env
 .env.*
 .DS_Store
 Thumbs.db
 
-# Редакторы
+# Редакторы и IDE
 .vscode/
 .idea/
-# Рабочие файлы и локальные артефакты
-.acl-recovery/
-.screens/
-output/
-dist-plugin/
-HANDOFF.md
-device.rs
-main.rs
-build-app.ps1
-vc-commands.json
-vectorcraft-control.cmd
-start-agent.cmd
-start.cmd
-
