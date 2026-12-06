@@ -69,7 +69,7 @@ VectorCut — приложение-спутник для плагина **Vector
 | ОС | Windows 10 / 11 (x64) |
 | Плоттер | Graphtec CE6000-60 (HP-GL по USB) |
 | VectorCraft | установлен, плагин **VectorCut** ставится из приложения |
-| Дополнительно | ничего — установщик самодостаточный |
+| Дополнительно | установщик самодостаточный; агент плоттера собирается из `agent/` |
 
 > GP-GL по USB-каналу, который использует приложение, не работает: плоттер не
 > принимает в этом режиме команды. Используйте **HP-GL**.
@@ -106,7 +106,14 @@ src/app/        App.jsx (композиция) и AppHeader
 src/components/ ui-примитивы, layout, иконки
 src/features/   job, instrument, preview, marks, conditions, jog, shortcuts, settings
 src/i18n/       глобальная таблица переводов + babel-плагин i18n
-src/lib/        чистая логика: cutting, marks, media, tools, shortcuts
+src/lib/        чистая логика: cutting, marks, media, tools, shortcuts```
+
+`agent/` — Rust-часть, которая общается с плоттером по USB и отправляет
+задания из очереди. Сборка: `pnpm agent:build` (или `cargo build --release`),
+затем положить `VectorCutAgent.exe` в `%LOCALAPPDATA%\VectorCut\` — приложение
+запустит его само.
+
+```
 ```
 
 Подробнее и правила кода: [`src/README.md`](src/README.md).

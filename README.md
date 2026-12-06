@@ -69,7 +69,7 @@ tool presets and a dry-run mode.
 | OS | Windows 10 / 11 (x64) |
 | Plotter | Graphtec CE6000-60 (HP-GL over USB) |
 | VectorCraft | installed, plugin **VectorCut** installed from the app |
-| Runtime | none — the installer is self-contained |
+| Runtime | the installer is self-contained; the plotter agent is rebuilt from `agent/` |
 
 > GP-GL is not supported over the USB control channel used by the app: the
 > plotter does not accept commands in that mode. Use **HP-GL**.
@@ -106,7 +106,14 @@ src/app/        App.jsx (composition) and AppHeader
 src/components/ ui primitives, layout, icons
 src/features/   job, instrument, preview, marks, conditions, jog, shortcuts, settings
 src/i18n/       global translation table + build-time JSX i18n plugin
-src/lib/        pure logic: cutting, marks, media, tools, shortcuts
+src/lib/        pure logic: cutting, marks, media, tools, shortcuts```
+
+`agent/` is the Rust side that talks to the plotter over USB and sends queued
+jobs. Build it with `pnpm agent:build` (or `cargo build --release`) and put
+`VectorCutAgent.exe` into `%LOCALAPPDATA%\VectorCut\` — the app starts it
+automatically.
+
+```
 ```
 
 More details and the rules of the code base: [`src/README.md`](src/README.md).
