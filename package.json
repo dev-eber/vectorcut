@@ -99,12 +99,5 @@
       }
     ],
     "generateUpdatesFilesForAllChannels": true
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "electron",
-      "esbuild",
-      "electron-winstaller"
-    ]
   }
 }
