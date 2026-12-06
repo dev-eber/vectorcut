@@ -128,6 +128,15 @@ src/lib/        чистая логика: cutting, marks, media, tools, shortcu
   `"исходная строка": ["en", "fr", "zh", "ja"]`;
 - нет перевода — показывается исходная строка, словарь можно пополнять частями.
 
+## Модуль для VectorCraft
+
+Модуль, который загружает VectorCraft, публикуется отдельным артефактом:
+
+- манифест — [`plugin/manifest.json`](plugin/manifest.json) (id `ru.vectorcut`, ABI 1, права, команды);
+- описание для проверяющих — [`plugin/README.md`](plugin/README.md);
+- канал управления и команды — [`docs/plugin-api.md`](docs/plugin-api.md);
+- `ru.vectorcut.wasm` и `SHA256SUMS.txt` приложены к каждому релизу.
+
 ## Участие
 
 Issues и pull request'ы приветствуются. Пожалуйста, соблюдайте соглашения из

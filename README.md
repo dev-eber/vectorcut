@@ -128,6 +128,15 @@ No plain text in the code — every user-visible string goes through i18n:
 - a missing translation falls back to the source string, so the dictionary can
   be filled incrementally.
 
+## Plugin for VectorCraft
+
+The module that VectorCraft loads is published as a separate artifact:
+
+- manifest — [`plugin/manifest.json`](plugin/manifest.json) (id `ru.vectorcut`, ABI 1, permissions, commands);
+- description for reviewers — [`plugin/README.md`](plugin/README.md);
+- control channel and commands — [`docs/plugin-api.md`](docs/plugin-api.md);
+- `ru.vectorcut.wasm` and `SHA256SUMS.txt` are attached to every release.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please keep the structure conventions from

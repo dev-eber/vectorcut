@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json.schemastore.org/plugin-manifest.json",
+  "id": "ru.vectorcut",
+  "name": {
+    "en": "VectorCut",
+    "ru": "VectorCut",
+    "fr": "VectorCut",
+    "zh": "VectorCut",
+    "ja": "VectorCut"
+  },
+  "description": {
+    "en": "Prepare and send cutting jobs to a Graphtec plotter: registration marks, tool presets, preview and HP-GL output.",
+    "ru": "Подготовка и отправка заданий на режущий плоттер Graphtec: метки совмещения, пресеты инструмента, предпросмотр и вывод в HP-GL.",
+    "fr": "Préparation et envoi de travaux de découpe vers un traceur Graphtec : repères, préréglages d'outil, aperçu et sortie HP-GL.",
+    "zh": "为 Graphtec 绘图仪准备并发送切割任务：套准标记、工具预设、预览与 HP-GL 输出。",
+    "ja": "Graphtec プロッタ向けのカットジョブ作成・送信：レジストレーションマーク、ツールプリセット、プレビュー、HP-GL 出力。"
+  },
+  "version": "1.0.0",
+  "abi": 1,
+  "execution": {
+    "kind": "wasm",
+    "entry": "ru.vectorcut.wasm",
+    "sha256": "371bb26237ad83c86362a386539625943969769f86ce52c1a98626f241cb79c8",
+    "size": 122400
+  },
+  "permissions": [
+    {
+      "id": "doc.read",
+      "reason": "Чтение документа: геометрия, слои, выделение для предпросмотра и раскладки."
+    },
+    {
+      "id": "doc.write",
+      "reason": "Построение слоя «Метки совмещения» в документе."
+    },
+    {
+      "id": "settings",
+      "reason": "Хранение параметров меток и инструмента между запусками."
+    },
+    {
+      "id": "cache",
+      "reason": "Обмен файлами с приложением-спутником VectorCut через свой каталог."
+    },
+    {
+      "id": "commands",
+      "reason": "Пункты меню «Объект» и горячие клавиши: «Вырезать», «Метки совмещения…»."
+    }
+  ],
+  "commands": [
+    {
+      "id": "plugin.ru.vectorcut.cut",
+      "label": {
+        "en": "Cut…",
+        "ru": "Вырезать",
+        "fr": "Découper…",
+        "zh": "切割",
+        "ja": "カット"
+      },
+      "menu": "object",
+      "suggestedShortcut": "Cmd+Alt+Shift+X",
+      "description": "Передаёт документ в VectorCut и открывает предпросмотр задания."
+    },
+    {
+      "id": "plugin.ru.vectorcut.marks_dialog",
+      "label": {
+        "en": "Registration marks…",
+        "ru": "Метки совмещения…",
+        "fr": "Repères de repérage…",
+        "zh": "套准标记…",
+        "ja": "レジストレーションマーク…"
+      },
+      "menu": "object",
+      "suggestedShortcut": "Cmd+Alt+Shift+M",
+      "description": "Открывает окно построения меток совмещения."
+    },
+    {
+      "id": "plugin.ru.vectorcut.selection_info",
+      "label": {
+        "en": "Selection info",
+        "ru": "Информация о выделении",
+        "fr": "Sélection",
+        "zh": "所选信息",
+        "ja": "選択情報"
+      },
+      "hidden": true,
+      "description": "Служебная команда: рамка выделения для режима «только выделенное»."
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/dev-eber/vectorcut",
+    "repository": "https://github.com/dev-eber/vectorcut",
+    "releases": "https://github.com/dev-eber/vectorcut/releases",
+    "issues": "https://github.com/dev-eber/vectorcut/issues",
+    "docs": "https://github.com/dev-eber/vectorcut/blob/main/plugin/README.md"
+  },
+  "license": "MIT",
+  "requires": {
+    "vectorcraft": ">=0.25",
+    "abi": 1
+  }
+}
