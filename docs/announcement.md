@@ -27,7 +27,8 @@
 - пресеты инструмента (CB09U/CB15U, ножи 30/45/60°), скорость, сила, перерез, проходы;
 - прогон без резки и обводка габарита, чтобы проверить положение;
 - продвижение головки плоттера: стрелки, Shift — быстрый ход, Space — ORIGIN;
-- интерфейс на пяти языках, автообновления.
+- интерфейс на пяти языках, автообновления;
+- в планах — другие модели Graphtec и другие производители плоттеров (Summa, GCC, Roland, Mimaki, Silhouette): ядро раскладки и предпросмотра от устройства не зависит, добавляются адаптеры протоколов.
 
 Модуль — MIT, исходники открыты: https://github.com/dev-eber/vectorcut
 
@@ -64,6 +65,16 @@ I built **VectorCut** to close that gap.
 - manifest: `plugin/manifest.json` in the repo;
 - control channel usage is documented in `docs/plugin-api.md` (TCP 7979, token auth, JSON lines, `engine.execute`).
 
+**Roadmap**
+
+The layout, preview, marks and presets are device-agnostic; only the command
+language and control-channel quirks live in adapters. Planned:
+
+- more Graphtec models (other CE/FC series) with capability probing instead of hardcoded limits;
+- other manufacturers (Summa, GCC, Roland, Mimaki, Silhouette, …) as separate protocol adapters behind the same job pipeline;
+- one adapter contract: connect, move, query limits, send job — no forks for a new device;
+- per-vendor tool presets so a new machine works out of the box.
+
 **Questions**
 
 1. Is there an official plugin index or catalogue where third-party modules are listed? I would happily open a PR adding VectorCut.
@@ -76,4 +87,4 @@ MIT licensed, source and releases: https://github.com/dev-eber/vectorcut
 
 ## Однострочник для README/каталогов
 
-`VectorCut — plugin + companion app that sends VectorCraft documents to a Graphtec CE6000-60 cutting plotter: registration marks, tool presets, live preview, dry run, HP-GL over USB.`
+`VectorCut — plugin + companion app that sends VectorCraft documents to a cutting plotter: registration marks, tool presets, live preview, dry run, HP-GL over USB. Graphtec CE6000-60 today; more models and vendors (Summa, GCC, Roland, Mimaki, Silhouette) are on the roadmap.`

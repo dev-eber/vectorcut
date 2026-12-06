@@ -137,6 +137,29 @@ The module that VectorCraft loads is published as a separate artifact:
 - control channel and commands — [`docs/plugin-api.md`](docs/plugin-api.md);
 - `ru.vectorcut.wasm` and `SHA256SUMS.txt` are attached to every release.
 
+## Roadmap
+
+VectorCut is built around a plotter-agnostic core: the job layout, preview,
+registration marks and tool presets do not depend on a specific device. What
+differs per machine is the command language and the quirks of the control
+channel — that part is isolated behind adapters.
+
+Planned work:
+
+- **More Graphtec models** — extend beyond CE6000-60 (other CE/FC series), with
+  capability probing instead of hardcoded limits: speed, force, blade angles and
+  the usable media area are read from the device.
+- **Other manufacturers** — cutting plotters from other vendors (Summa, GCC,
+  Roland, Mimaki, Silhouette and others) as separate protocol adapters behind the
+  same job pipeline.
+- **One adapter contract** — supporting a new plotter should mean writing an
+  adapter (connect, move, query limits, send job), not forking the app.
+- **Per-vendor presets** — tool presets and default conditions for each supported
+  machine, so a new device works out of the box.
+
+Status: Graphtec CE6000-60 over HP-GL is the supported configuration today;
+everything above is planned work, not a promise of dates.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please keep the structure conventions from
